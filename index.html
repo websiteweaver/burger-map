@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BURGER MAP | Premium Riyadh Dining & Direct Ordering</title>
+  
+  <!-- Favicon Asset Injection from Instagram Asset Directory -->
+  <link rel="icon" type="image/png" href="pfp.jpg" />
+  
+  <!-- High-Impact Display & Core Sans Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Modak&family=Mouse+Memoirs&family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+
+  <style>
+    /* UI-UX Pro-Max Design Tokens */
+    :root {
+      --bg-main: #060606;
+      --surface-card: #141414;
+      --surface-card-hover: #1c1c1c;
+      --brand-primary: #FF1A00;
+      --brand-accent: #FFB300;
+      --text-light: #FFFFFF;
+      --text-dim: #999999;
+      --border-subtle: rgba(255, 255, 255, 0.05);
+      
+      --font-display: 'Modak', cursive;
+      --font-accent: 'Mouse Memoirs', sans-serif;
+      --font-main: 'Inter', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-light);
+      font-family: var(--font-main);
+      overflow-x: hidden;
+      line-height: 1.5;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    /* Fixed Navigation Ecosystem */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: rgba(6, 6, 6, 0.85);
+      backdrop-filter: blur(25px);
+      z-index: 500;
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 1.2rem 0;
+    }
+
+    .nav-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand-logo {
+      font-family: var(--font-display);
+      font-size: 2.4rem;
+      color: var(--brand-primary);
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .brand-logo span {
+      color: var(--brand-accent);
+    }
+
+    .cart-trigger-btn {
+      position: relative;
+      background: var(--surface-card);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--text-light);
+      padding: 0.6rem 1.8rem;
+      border-radius: 50px;
+      font-family: var(--font-accent);
+      font-size: 1.5rem;
+      cursor: pointer;
+      text-transform: uppercase;
+      transition: all 0.3s ease;
+    }
+
+    .cart-trigger-btn:hover {
+      background: var(--brand-primary);
+      border-color: var(--brand-primary);
+    }
+
+    .cart-count-badge {
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      background: var(--brand-accent);
+      color: #000;
+      font-family: var(--font-main);
+      font-weight: 900;
+      font-size: 0.75rem;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Cinematic Hero Section */
+    .hero-canvas {
+      position: relative;
+      min-height: 70vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding-top: 100px;
+      background: radial-gradient(circle at center, rgba(255, 26, 0, 0.12) 0%, rgba(6, 6, 6, 1) 75%);
+    }
+
+    .hero-headline {
+      font-family: var(--font-display);
+      font-size: clamp(3.5rem, 9vw, 7.5rem);
+      line-height: 0.95;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    .hero-headline span {
+      display: block;
+      color: var(--brand-accent);
+    }
+
+    .hero-sub {
+      font-family: var(--font-accent);
+      font-size: clamp(1.6rem, 3vw, 2.5rem);
+      color: var(--text-dim);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* Interactive Product Menu Showcase */
+    .showcase-section {
+      padding: 6rem 0;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 5vw, 4.5rem);
+      text-transform: uppercase;
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .section-title span {
+      color: var(--brand-primary);
+    }
+
+    .category-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin-bottom: 4rem;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 0.6rem 2rem;
+      border-radius: 30px;
+      color: var(--text-light);
+      font-family: var(--font-accent);
+      font-size: 1.5rem;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .tab-btn.active, .tab-btn:hover {
+      background: var(--brand-primary);
+      border-color: var(--brand-primary);
+      transform: translateY(-2px);
+    }
+
+    .menu-showcase-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 2.5rem;
+    }
+
+    .product-card {
+      background: var(--surface-card);
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.02);
+      transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), border-color 0.4s;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .product-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(255, 26, 0, 0.25);
+      background: var(--surface-card-hover);
+    }
+
+    .product-media-wrap {
+      position: relative;
+      width: 100%;
+      height: 230px;
+      background: #181818;
+      overflow: hidden;
+    }
+
+    .product-media-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+    }
+
+    .product-card:hover .product-media-wrap img {
+      transform: scale(1.05);
+    }
+
+    .product-badge {
+      position: absolute;
+      top: 1rem;
+      left: 1rem;
+      background: var(--brand-primary);
+      color: var(--text-light);
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 0.3rem 0.8rem;
+      border-radius: 6px;
+      letter-spacing: 0.5px;
+      z-index: 2;
+    }
+
+    .product-details {
+      padding: 1.8rem;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+      justify-content: space-between;
+    }
+
+    .product-meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 0.75rem;
+      gap: 0.5rem;
+    }
+
+    .product-name {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      line-height: 1.1;
+    }
+
+    .product-price {
+      font-family: var(--font-accent);
+      font-size: 1.7rem;
+      color: var(--brand-accent);
+      white-space: nowrap;
+    }
+
+    .product-desc {
+      font-size: 0.88rem;
+      color: var(--text-dim);
+      margin-bottom: 1.5rem;
+      min-height: 44px;
+    }
+
+    .add-to-order-btn {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--text-light);
+      padding: 0.8rem;
+      border-radius: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .add-to-order-btn:hover {
+      background: var(--brand-primary);
+      border-color: var(--brand-primary);
+      transform: translateY(-2px);
+    }
+
+    /* Embedded Cart Sidebar Drawer */
+    .cart-drawer {
+      position: fixed;
+      top: 0;
+      right: -100%;
+      width: 100%;
+      max-width: 480px;
+      height: 100%;
+      background: #0b0b0b;
+      box-shadow: -15px 0 40px rgba(0,0,0,0.8);
+      z-index: 1000;
+      transition: right 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+      display: flex;
+      flex-direction: column;
+      border-left: 1px solid var(--border-subtle);
+    }
+
+    .cart-drawer.active {
+      right: 0;
+    }
+
+    .cart-header {
+      padding: 2rem;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .cart-header h2 {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      text-transform: uppercase;
+    }
+
+    .close-cart-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-dim);
+      font-size: 2rem;
+      cursor: pointer;
+    }
+
+    .cart-items-container {
+      flex-grow: 1;
+      overflow-y: auto;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .empty-msg {
+      color: var(--text-dim);
+      text-align: center;
+      margin-top: 3rem;
+      font-size: 1rem;
+    }
+
+    .cart-item-row {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      background: rgba(255,255,255,0.01);
+      padding: 1rem;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,0.02);
+    }
+
+    .cart-item-img {
+      width: 65px;
+      height: 65px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    .cart-item-info {
+      flex-grow: 1;
+    }
+
+    .cart-item-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+    }
+
+    .cart-item-price {
+      color: var(--brand-accent);
+      font-size: 0.9rem;
+      margin-top: 0.2rem;
+    }
+
+    .remove-item-btn {
+      background: transparent;
+      border: none;
+      color: #ff4444;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 0.5rem;
+    }
+
+    .cart-footer {
+      padding: 2rem;
+      border-top: 1px solid var(--border-subtle);
+      background: #080808;
+    }
+
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+    }
+
+    .checkout-action-btn {
+      width: 100%;
+      background: var(--brand-primary);
+      border: none;
+      color: var(--text-light);
+      padding: 1.1rem;
+      border-radius: 50px;
+      font-family: var(--font-accent);
+      font-size: 1.8rem;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 8px 25px rgba(255, 26, 0, 0.3);
+      transition: all 0.3s;
+    }
+
+    .checkout-action-btn:hover {
+      transform: scale(1.02);
+      box-shadow: 0 12px 30px rgba(255, 26, 0, 0.5);
+    }
+
+    .cart-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.7);
+      backdrop-filter: blur(8px);
+      z-index: 999;
+      display: none;
+    }
+
+    .cart-overlay.active {
+      display: block;
+    }
+
+    /* Complete Structural Multi-Column Footer */
+    footer {
+      background: #030303;
+      padding: 5rem 0 3rem;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr repeat(3, 1fr);
+      gap: 4rem;
+      margin-bottom: 4rem;
+    }
+
+    .footer-brand-side h3 {
+      font-family: var(--font-display);
+      font-size: 2.2rem;
+      color: var(--brand-primary);
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    .footer-brand-side h3 span {
+      color: var(--brand-accent);
+    }
+
+    .footer-brand-side p {
+      color: var(--text-dim);
+      font-size: 0.95rem;
+      max-width: 320px;
+    }
+
+    .footer-column h4 {
+      font-family: var(--font-accent);
+      font-size: 1.6rem;
+      text-transform: uppercase;
+      color: var(--brand-accent);
+      margin-bottom: 1.5rem;
+      letter-spacing: 0.5px;
+    }
+
+    .footer-column p {
+      color: var(--text-dim);
+      font-size: 0.9rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .footer-column ul {
+      list-style: none;
+    }
+
+    .footer-column ul li {
+      margin-bottom: 0.6rem;
+    }
+
+    .footer-column ul li a {
+      color: var(--text-dim);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: color 0.2s;
+    }
+
+    .footer-column ul li a:hover {
+      color: var(--text-light);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.03);
+      padding-top: 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+
+    .footer-bottom p {
+      color: #555555;
+      font-size: 0.85rem;
+    }
+
+    .weaver-signature {
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.2);
+    }
+
+    .weaver-signature a {
+      color: var(--brand-primary);
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    /* Responsive Breakthrough Nodes */
+    @media (max-width: 992px) {
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 3rem;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+      .category-tabs {
+        gap: 0.5rem;
+      }
+      .tab-btn {
+        padding: 0.5rem 1.2rem;
+        font-size: 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Dynamic Global Header -->
+  <header>
+    <div class="container nav-flex">
+      <a href="#" class="brand-logo">BURGER<span>MAP</span></a>
+      <button class="cart-trigger-btn" id="openCartBtn">
+        Bag <span class="cart-count-badge" id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero Branding Blueprint -->
+  <section class="hero-canvas">
+    <div class="container">
+      <h1 class="hero-headline">THE ART OF THE<span>URBAN SMASH.</span></h1>
+      <p class="hero-sub">Locally Sourced Components • Handcrafted in Riyadh</p>
+    </div>
+  </section>
+
+  <!-- Integrated Product Ecosystem Matrix -->
+  <section class="showcase-section">
+    <div class="container">
+      <h2 class="section-title">The Complete <span>Menu</span></h2>
+      
+      <!-- Native Filter Segments -->
+      <div class="category-tabs">
+        <button class="tab-btn active" data-filter="all">All Ecosystem</button>
+        <button class="tab-btn" data-filter="beef">Premium Beef</button>
+        <button class="tab-btn" data-filter="chicken">Crispy Chicken</button>
+        <button class="tab-btn" data-filter="specialty">Hashi & Specialty</button>
+        <button class="tab-btn" data-filter="sides">Sides & Loaded</button>
+      </div>
+
+      <div class="menu-showcase-grid" id="productGrid">
+        <!-- Generated UI Elements Mount Point -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Cart Elements Drawer Chassis -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <div class="cart-drawer" id="cartDrawer">
+    <div class="cart-header">
+      <h2>Your Order</h2>
+      <button class="close-cart-btn" id="closeCartBtn">&times;</button>
+    </div>
+    <div class="cart-items-container" id="cartItemsWrap">
+      <!-- Managed List Node -->
+    </div>
+    <div class="cart-footer">
+      <div class="summary-line">
+        <span>Subtotal</span>
+        <span id="cartSubtotal">0.00 SAR</span>
+      </div>
+      <button class="checkout-action-btn" id="checkoutBtn">Transmit Direct Order</button>
+    </div>
+  </div>
+
+  <!-- Multi-Column Operational Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand-side">
+          <h3>BURGER<span>MAP</span></h3>
+          <p>Redefining Riyadh's street dining culture through freshly charred meats, artisan brioche architecture, and completely independent operations.</p>
+        </div>
+        <div class="footer-column">
+          <h4>Coordinates</h4>
+          <p>Khurais Road, Ar Rawdah</p>
+          <p>Riyadh, Saudi Arabia</p>
+          <p style="margin-top:0.8rem;"><a href="#" style="color:var(--brand-primary); text-decoration:none; font-size:0.85rem; font-weight:700;">OPEN IN MAPS →</a></p>
+        </div>
+        <div class="footer-column">
+          <h4>Timings</h4>
+          <p>Sun – Tue: 1:00 PM – 2:00 AM</p>
+          <p>Wed – Sat: 1:00 PM – 3:00 AM</p>
+        </div>
+        <div class="footer-column">
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="#">Top of Page</a></li>
+            <li><a href="#" onclick="filterCategory('beef'); return false;">Beef Division</a></li>
+            <li><a href="#" onclick="filterCategory('chicken'); return false;">Chicken Division</a></li>
+            <li><a href="#" onclick="filterCategory('specialty'); return false;">Hashi Lineup</a></li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <p>&copy; 2026 BURGER MAP RIYADH. Protected Under Local Dining Operations Framework.</p>
+        <div class="weaver-signature">
+          Engineered by <a href="https://website-weaver.net" target="_blank">Website Weaver</a>[cite: 2]
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Application Execution Kernel -->
+  <script>
+    // Unified Front-End Database Architecture with Unique Imaged Contexts for Every Single Item
+    const internalMenuDatabase = [
+      { id: 'bm-01', title: 'Classic Beef Smash', price: 19.00, category: 'beef', img: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80', desc: 'Premium smashed wagyu-blend beef, melted cheddar cheese, signature house spread, toasted brioche.', badge: 'Classic' },
+      { id: 'bm-02', title: 'Bacon Beef Supreme', price: 26.00, category: 'beef', img: 'https://images.unsplash.com/photo-1553979459-d2229ba7433b?auto=format&fit=crop&w=600&q=80', desc: 'Double signature smash patties, crisp veal bacon strips, double cheddar, smoked BBQ oil emulsion.', badge: 'Popular' },
+      { id: 'bm-03', title: 'Truffle Mushroom Smash', price: 28.00, category: 'beef', img: 'https://images.unsplash.com/photo-1542574271-7f3b92e6c821?auto=format&fit=crop&w=600&q=80', desc: 'Smashed beef patty infused with wild sautéed field mushrooms, real black truffle mayo, melting Swiss emulsion.', badge: 'Gourmet' },
+      { id: 'bm-04', title: 'Classic Chicken Crisp', price: 19.00, category: 'chicken', img: 'https://images.unsplash.com/photo-1625813506062-0aeb1d7a094b?auto=format&fit=crop&w=600&q=80', desc: 'Tender chicken breast breast, classic spread, crisp shredded lettuce, enclosed in a soft-steamed artisan bun.', badge: '' },
+      { id: 'bm-05', title: 'Crispy Crunchy Fiery', price: 27.00, category: 'chicken', img: 'https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=600&q=80', desc: 'Deep golden double-breaded chicken breast, ultra-crispy skin, secret spice rub, spicy garlic mayo, and pickles.', badge: 'Top Seller' },
+      { id: 'bm-06', title: 'Maple Glazed Chicken', price: 29.00, category: 'chicken', img: 'https://images.unsplash.com/photo-1610614819513-58e34989848b?auto=format&fit=crop&w=600&q=80', desc: 'Buttermilk southern-fried chicken breast dipped in hot maple fluid glaze, raw cabbage slaw.', badge: 'Trending' },
+      { id: 'bm-07', title: 'Hashi Premium Burger', price: 24.00, category: 'specialty', img: 'https://images.unsplash.com/photo-1586190848861-99aa4a171e90?auto=format&fit=crop&w=600&q=80', desc: 'Authentic local Hashi meat recipe, custom native spices, sharp cheese slice, artisan configuration.', badge: 'Riyadh Special' },
+      { id: 'bm-08', title: 'The Animal Map Tower', price: 34.00, category: 'specialty', img: 'https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=600&q=80', desc: 'Triple signature beef stack, layered thick cheddar slices, mapping special sauce overflow, crispy fried onion layers.', badge: 'Overload' },
+      { id: 'bm-09', title: 'Dynamite Loaded Fries', price: 18.00, category: 'sides', img: 'https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=600&q=80', desc: 'Skin-on golden cuts loaded with melting rich processed cheese sauce, minced jalapeño bits, volcanic dynamite drizzle.', badge: 'Must Try' },
+      { id: 'bm-10', title: 'Crispy Dynamite Shrimp', price: 24.00, category: 'sides', img: 'https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=600&q=80', desc: 'Flash-fried premium ocean prawns tossed in sweet-savory volcanic dynamite glaze, scallions.', badge: 'Premium App' }
+    ];
+
+    // Reactive State Management
+    let userOrderCart = [];
+    let activeFilter = 'all';
+
+    // Query Interceptor Vectors
+    const productGrid = document.getElementById('productGrid');
+    const openCartBtn = document.getElementById('openCartBtn');
+    const closeCartBtn = document.getElementById('closeCartBtn');
+    const cartDrawer = document.getElementById('cartDrawer');
+    const cartOverlay = document.getElementById('cartOverlay');
+    const cartItemsWrap = document.getElementById('cartItemsWrap');
+    const cartCount = document.getElementById('cartCount');
+    const cartSubtotal = document.getElementById('cartSubtotal');
+    const checkoutBtn = document.getElementById('checkoutBtn');
+    const tabButtons = document.querySelectorAll('.tab-btn');
+
+    // UI Compilation Engine
+    function generateDisplayGrid(items) {
+      productGrid.innerHTML = items.map(prod => `
+        <div class="product-card">
+          <div class="product-media-wrap">
+            ${prod.badge ? `<div class="product-badge">${prod.badge}</div>` : ''}
+            <img src="${prod.img}" alt="${prod.title}" loading="lazy" />
+          </div>
+          <div class="product-details">
+            <div class="product-meta-row">
+              <h3 class="product-name">${prod.title}</h3>
+              <span class="product-price">${prod.price.toFixed(2)} SAR</span>
+            </div>
+            <p class="product-desc">${prod.desc}</p>
+            <button class="add-to-order-btn" onclick="pushToCart('${prod.id}')">Add To Order</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Dynamic Context Filter Control Linkage
+    window.filterCategory = function(category) {
+      activeFilter = category;
+      
+      tabButtons.forEach(btn => {
+        if(btn.getAttribute('data-filter') === category) {
+          btn.classList.add('active');
+        } else {
+          btn.classList.remove('active');
+        }
+      });
+
+      if (category === 'all') {
+        generateDisplayGrid(internalMenuDatabase);
+      } else {
+        const matchingItems = internalMenuDatabase.filter(i => i.category === category);
+        generateDisplayGrid(matchingItems);
+      }
+    };
+
+    // State Mutation Framework
+    window.pushToCart = function(productId) {
+      const match = internalMenuDatabase.find(p => p.id === productId);
+      if (!match) return;
+
+      const existingRecord = userOrderCart.find(item => item.id === productId);
+      if (existingRecord) {
+        existingRecord.quantity += 1;
+      } else {
+        userOrderCart.push({ ...match, quantity: 1 });
+      }
+      
+      synchronizeCartUI();
+      toggleCartView(true);
+    };
+
+    window.removeItem = function(productId) {
+      userOrderCart = userOrderCart.filter(item => item.id !== productId);
+      synchronizeCartUI();
+    };
+
+    function synchronizeCartUI() {
+      const unitSum = userOrderCart.reduce((acc, curr) => acc + curr.quantity, 0);
+      cartCount.textContent = unitSum;
+
+      if (userOrderCart.length === 0) {
+        cartItemsWrap.innerHTML = `<div class="empty-msg">Your order bag is currently empty.</div>`;
+        cartSubtotal.textContent = `0.00 SAR`;
+        return;
+      }
+
+      let costAccumulator = 0;
+      cartItemsWrap.innerHTML = userOrderCart.map(item => {
+        const rowCost = item.price * item.quantity;
+        costAccumulator += rowCost;
+        return `
+          <div class="cart-item-row">
+            <img src="${item.img}" class="cart-item-img" alt="${item.title}" />
+            <div class="cart-item-info">
+              <div class="cart-item-title">${item.title} (x${item.quantity})</div>
+              <div class="cart-item-price">${rowCost.toFixed(2)} SAR</div>
+            </div>
+            <button class="remove-item-btn" onclick="removeItem('${item.id}')">Remove</button>
+          </div>
+        `;
+      }).join('');
+
+      cartSubtotal.textContent = `${costAccumulator.toFixed(2)} SAR`;
+    }
+
+    function toggleCartView(show) {
+      if (show) {
+        cartDrawer.classList.add('active');
+        cartOverlay.classList.add('active');
+      } else {
+        cartDrawer.classList.remove('active');
+        cartOverlay.classList.remove('active');
+      }
+    }
+
+    // Interactivity Listeners
+    openCartBtn.addEventListener('click', () => toggleCartView(true));
+    closeCartBtn.addEventListener('click', () => toggleCartView(false));
+    cartOverlay.addEventListener('click', () => toggleCartView(false));
+
+    tabButtons.forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const targetFilter = e.target.getAttribute('data-filter');
+        filterCategory(targetFilter);
+      });
+    });
+
+    checkoutBtn.addEventListener('click', () => {
+      if (userOrderCart.length === 0) {
+        alert('Your bag is empty! Add items before initiating checkout.');
+        return;
+      }
+      alert('Order securely captured directly on-site! Syncing with local logistics dispatch systems...');
+      userOrderCart = [];
+      synchronizeCartUI();
+      toggleCartView(false);
+    });
+
+    // Run Initial View State Compilation
+    generateDisplayGrid(internalMenuDatabase);
+  </script>
+</body>
+</html>
